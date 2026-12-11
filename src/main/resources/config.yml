@@ -1,0 +1,35 @@
+# Counts are current plant blocks, not lifetime planting events.
+# Only blocks inside LandClaimPlugin claims are included.
+tracked-blocks:
+  - WHEAT
+  - CARROTS
+  - POTATOES
+  - BEETROOTS
+  - NETHER_WART
+  - COCOA
+  - SWEET_BERRY_BUSH
+  - MELON_STEM
+  - ATTACHED_MELON_STEM
+  - PUMPKIN_STEM
+  - ATTACHED_PUMPKIN_STEM
+  - SUGAR_CANE
+  - BAMBOO
+  - CACTUS
+  - KELP
+  - KELP_PLANT
+  - TORCHFLOWER_CROP
+  - PITCHER_CROP
+
+# Read and snapshot one claimed chunk at this interval. Scanning is spread out
+# so a large claim set does not create a single startup spike.
+scan-interval-ticks: 20
+
+# Reconcile a claimed chunk again when it is loaded after this many minutes.
+reconcile-on-chunk-load-minutes: 30
+
+# Persist the index periodically. The world is rescanned at startup, so this
+# file is a cache and not the source of truth.
+save-interval-seconds: 30
+
+# Number of rows shown by each leaderboard.
+leaderboard-size: 10
