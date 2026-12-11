@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Add `/plantowners <crop>` with `/plantowner` and `/plantcrop` aliases.
+
 ## 1.0.0
 
 - Add claimed-land crop totals and claim-owner leaderboards.

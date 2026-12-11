@@ -21,6 +21,14 @@ public final class PlantTopCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (command.getName().equalsIgnoreCase("plantowners")) {
+            if (args.length != 1) {
+                sender.sendMessage(Component.text("Usage: /plantowners <crop>", NamedTextColor.YELLOW));
+                return true;
+            }
+            showOwnersForQuery(sender, args[0]);
+            return true;
+        }
         if (args.length == 1 && args[0].equalsIgnoreCase("rebuild")) {
             if (!sender.hasPermission("fiestaplanttop.admin")) {
                 sender.sendMessage(Component.text("You don't have permission to rebuild the plant index.", NamedTextColor.RED));
@@ -38,17 +46,21 @@ public final class PlantTopCommand implements CommandExecutor, TabCompleter {
             showCropTotals(sender);
             return true;
         }
-        CropCatalog.CropType crop = plugin.catalog().fromQuery(args[0]).orElse(null);
+        showOwnersForQuery(sender, args[0]);
+        return true;
+    }
+
+    private void showOwnersForQuery(CommandSender sender, String query) {
+        CropCatalog.CropType crop = plugin.catalog().fromQuery(query).orElse(null);
         if (crop == null) {
             String choices = plugin.catalog().configuredTypes().stream()
                     .map(CropCatalog.CropType::key)
                     .collect(Collectors.joining(", "));
-            sender.sendMessage(Component.text("Usage: /planttop <crop>", NamedTextColor.YELLOW));
+            sender.sendMessage(Component.text("Usage: /planttop <crop> or /plantowners <crop>", NamedTextColor.YELLOW));
             sender.sendMessage(Component.text("Crops: " + choices, NamedTextColor.GRAY));
-            return true;
+            return;
         }
         showOwners(sender, crop);
-        return true;
     }
 
     private void showCropTotals(CommandSender sender) {

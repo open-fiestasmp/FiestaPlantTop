@@ -1,5 +1,5 @@
 name: FiestaPlantTop
-version: 1.0.0
+version: 1.1.0
 main: org.openfiestasmp.planttop.PlantTopPlugin
 api-version: '1.21'
 depend: [LandClaimPlugin]
@@ -9,6 +9,10 @@ commands:
     description: Show planted crops on claimed land
     usage: /planttop [crop|rebuild]
     aliases: [plantop]
+  plantowners:
+    description: Rank claim owners by planted crop count
+    usage: /plantowners <crop>
+    aliases: [plantowner, plantcrop]
 permissions:
   fiestaplanttop.admin:
     description: Rebuild the claimed-crop index

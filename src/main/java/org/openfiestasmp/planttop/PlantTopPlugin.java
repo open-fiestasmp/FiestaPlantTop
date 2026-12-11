@@ -111,6 +111,14 @@ public final class PlantTopPlugin extends JavaPlugin implements Listener {
         PlantTopCommand executor = new PlantTopCommand(this);
         command.setExecutor(executor);
         command.setTabCompleter(executor);
+        PluginCommand ownersCommand = getCommand("plantowners");
+        if (ownersCommand == null) {
+            getLogger().severe("plantowners is missing from plugin.yml; disabling FiestaPlantTop.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+        ownersCommand.setExecutor(executor);
+        ownersCommand.setTabCompleter(executor);
         getServer().getScheduler().runTaskTimer(this, this::scanNextChunk, 1L, scanIntervalTicks);
         long saveTicks = Math.max(20, getConfig().getLong("save-interval-seconds", 30) * 20);
         getServer().getScheduler().runTaskTimer(this, this::saveIfDirty, saveTicks, saveTicks);

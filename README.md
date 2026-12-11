@@ -4,9 +4,10 @@ FiestaPlantTop shows how many tracked crop blocks are currently growing inside
 LandClaimPlugin claims.
 
 `/planttop` ranks crop types by total blocks across claimed chunks. Use
-`/planttop carrot` to rank claim owners by their current carrot count. The
-`/plantop` spelling is also accepted. Counts belong to the claim owner even if
-another player planted the crop.
+`/plantowners carrot` to rank claim owners by their current carrot count. You
+can also use `/planttop carrot`. The `/plantop` spelling is accepted for the
+overall board. Counts belong to the claim owner even if another player planted
+the crop.
 
 The plugin builds its index from claimed chunks at startup, then tracks normal
 plant, break, growth, explosion, piston, and claim ownership events. It spreads
@@ -47,6 +48,7 @@ FIESTA_SERVER_HOME=/path/to/paper ./tests/run-core-tests.sh
 | --- | --- |
 | `/planttop` | Top tracked crops across all claims |
 | `/planttop <crop>` | Top claim owners for that crop |
+| `/plantowners <crop>` | Top claim owners for that crop |
 | `/planttop rebuild` | Rebuild the index; operators only |
 
 Tracked crops and scan intervals can be changed in `plugins/FiestaPlantTop/config.yml`.
